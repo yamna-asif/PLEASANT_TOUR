@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>International Tour</title>
+    <link rel="icon" href="icons/favi.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: white;
+            color: rgb(17, 17, 51);
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            min-height: 350px;
+            overflow: hidden;
+        }
+
+        /* HERO IMAGE */
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.55);
+            display: block;
+        }
+
+        /*-------------NAVBAR-------------*/
+        .custom-nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            padding: 10px 0;
+            background: transparent !important;
+        }
+
+        .nav-logo {
+            width: 100px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-left: 30px;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: rgb(223, 221, 221) !important;
+        }
+
+        .nav-item.dropdown .dropdown-toggle::after {
+            display: none !important;
+        }
+
+        .dropdown-menu .dropdown-item:hover {
+            color: rgb(16, 56, 141) !important;
+        }
+
+        @media (max-width: 991px) {
+            .custom-nav {
+                background: rgba(0, 0, 0, 0.9) !important;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                font-size: 18px;
+                padding: 10px 0;
+            }
+        }
+
+
+        @media (min-width: 992px) {
+            .custom-nav .dropdown:hover>.dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+        }
+
+
+        .custom-nav,
+        .navbar,
+        .navbar-collapse {
+            overflow: visible !important;
+        }
+
+        @media (max-width: 768px) {
+
+            .hero-content {
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                padding: 0 15px;
+            }
+        }
+
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 100px 20px;
+            background-position: center;
+            color: rgb(20, 26, 51);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            color: black;
+        }
+
+        .places-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 70px 50px;
+        }
+
+        .place-card {
+            background-color: whitesmoke;
+            border: 1px solid white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .place-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .place-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .place-card h2 {
+            margin: 20px;
+            font-size: 1.4rem;
+            color: rgb(18, 18, 73);
+        }
+
+        .place-card p {
+            margin: 0 20px 20px;
+            color: rgb(75, 74, 74);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            margin: 0 20px 25px;
+            padding: 12px 24px;
+            background-color: rgb(16, 16, 56);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: rgb(43, 101, 155);
+            transform: scale(1.05);
+        }
+
+        /*-------Popup--------*/
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup {
+            background-color: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 12px;
+        }
+
+        .popup h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: rgb(25, 25, 70);
+        }
+
+        .popup input,
+        .popup select,
+        .popup textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid whitesmoke;
+        }
+
+        .close-btn {
+            background-color: rgb(95, 94, 94);
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            color: green;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .places-section {
+                padding: 40px 20px;
+                grid-template-columns: 1fr;
+            }
+
+            .popup {
+                width: 90%;
+            }
+        }
+
+        /* ---------------Footer-------------- */
+        .footer-links a {
+            color: rgb(92, 91, 91) !important;
+            text-decoration: none !important;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: black !important;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.3);
+        }
+
+        @media (max-width: 767px) {
+            .footer-links li {
+                margin-bottom: 8px;
+            }
+
+            .social-icon {
+                width: 28px;
+                height: 28px;
+            }
+
+            footer p,
+            footer h5 {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero-section">
+
+        <!------------------Navbar------------------->
+        <nav class="navbar navbar-expand-lg navbar-dark custom-nav">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <img src="Images/Logo-removebg-preview (1).png" class="nav-logo" alt="">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="toursDropdown" role="button">
+                                Tours
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="toursDropdown">
+                                <li><a class="dropdown-item" href="BeachTours.html">Beach Tours</a></li>
+                                <li><a class="dropdown-item" href="Hill Station Tours.html">Hill Station Tours</a></li>
+                                <li><a class="dropdown-item" href="Forts&Places.html">Forts & Places</a></li>
+                                <li><a class="dropdown-item" href="#">International Tours</a></li>
+                                <li><a class="dropdown-item" href="Adventure Packages.html">Adventure Packages</a></li>
+                                <li><a class="dropdown-item" href="Wekend Gateway.html">Weekend Gateway</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="pricelist.html">Price List</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="AboutUs.html">About US</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="ContactUs.html">Contact Us</a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-----------------Banner Content---------------->
+        <img src="Images/Paris.jpg" class="hero-img">
+    </section>
+
+    <header class="header">
+        <h1>International Tour</h1>
+        <p>Discover diverse cultures, historic sites, and breathtaking destinations worldwide.</p>
+    </header>
+
+    <section class="places-section">
+
+        <div class="place-card">
+            <img src="Images/Europe Highlights Tour.jpg">
+            <h2>Europe Highlights Tour</h2>
+            <p>Explore iconic European cities and beauty.</p>
+            <button class="btn" data-tour="Europe Highlights Tour">Book</button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/Middle East Marvels.jpg">
+            <h2>Middle East Marvels</h2>
+            <p>Ancient history meets modern wonders.</p>
+            <button class="btn" data-tour="Middle East Marvels">Book </button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/South Pacific Escape.webp">
+            <h2>South Pacific Escape</h2>
+            <p>Beaches, nature, and adventure and beauty.</p>
+            <button class="btn" data-tour="South Pacific Escape">Book </button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/Grand.webp">
+            <h2>Grand World Tour</h2>
+            <p>Explore UNESCO World Heritage sites .</p>
+            <button class="btn" data-tour="Grand World Heritage Tour">Book </button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/Mediterranean Cruise.jfif">
+            <h2>Mediterranean Cruise</h2>
+            <p>Sun, sea, and historic cities and beauty.</p>
+            <button class="btn" data-tour="Mediterranean Cruise">Book</button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/Scandinavian Wonders.jpg">
+            <h2>Scandinavian </h2>
+            <p>Northern Europe’s scenic beauty and nature.</p>
+            <button class="btn" data-tour="Scandinavian Wonders">Book </button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/Brazil & Argentina Adventure.webp">
+            <h2>Brazil & Argentina Adventure</h2>
+            <p>Cities and natural wonders.</p>
+            <button class="btn" data-tour="Brazil & Argentina Adventure">Book </button>
+        </div>
+
+        <div class="place-card">
+            <img src="Images/Turkey & Cappadocia Tour.jpg">
+            <h2>Turkey&Cappadocia</h2>
+            <p>Mosques, landscapes, and hot air balloons.</p>
+            <button class="btn" data-tour="Turkey & Cappadocia Tour">Book </button>
+        </div>
+
+    </section>
+
+    <div class="popup-overlay" id="popup">
+        <div class="popup">
+            <h2>Book Your Getaway</h2>
+            <form id="bookingForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <select id="tourSelect" required></select>
+                <input type="date" required>
+                <input type="number" min="1" max="10" placeholder="Number of People" required>
+                <textarea placeholder="Additional Message"></textarea>
+                <button type="submit" class="btn">Submit</button>
+                <button type="button" class="btn close-btn" id="closePopup">Close</button>
+                <p class="success-msg" id="successMsg">✅ Getaway request submitted successfully!</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ------------------Footer---------------- -->
+    <footer class="mt-5 pt-5 pb-4" style="background:rgb(250, 249, 249) ;">
+        <div class="container-fluid px-3 px-md-5">
+            <div class="row">
+
+                <!-- ABOUT -->
+                <div class="col-12 col-md-4 mb-4">
+                    <h5 class="fw-bold">About us</h5>
+                    <p class="mt-3">
+                        Pleasant Tours is World's leading travel company, trusted by thousands of travelers and known
+                        for
+                        delivering exceptional tour experiences. From family vacations to corporate retreats and
+                        customized
+                        holiday plans, we make every journey truly pleasant.
+                    </p>
+
+                    <div class="d-flex gap-3 mt-5">
+                        <a href="#"><img src="icons/facebook.webp" class="social-icon" alt="Facebook"></a>
+                        <a href="#"><img src="icons/instagram.webp" class="social-icon" alt="Instagram"></a>
+                        <a href="#"><img src="icons/twitter.webp" class="social-icon" alt="Twitter"></a>
+                    </div>
+                </div>
+
+                <!-------------LINKS------------>
+                <div class="col-12 col-md-4 mb-4">
+                    <h5 class="fw-bold">Company</h5>
+                    <ul class="list-unstyled mt-3 footer-links">
+                        <li><a href="AboutUs.html">› About us</a></li>
+                        <li><a href="#">› All Tours</a></li>
+                        <li><a href="pricelist.html">› PriceList</a></li>
+                        <li><a href="index.html">› Home</a></li>
+                        <li><a href="FAQs.html">› FAQs</a></li>
+                        <li><a href="ContactUs.html">› Contact</a></li>
+                    </ul>
+                </div>
+
+                <!------------CONTACT------------->
+                <div class="col-12 col-md-4 mb-4">
+                    <h5 class="fw-bold">Contact</h5>
+
+                    <p class="mt-3"><img src="icons/call.webp" style="width:16px;"> +92 (322)-1234567</p>
+                    <p><img src="icons/call.webp" style="width:16px;"> +92 (347)-2327943</p>
+                    <p><img src="icons/location.webp" style="width:16px;">Block G North Nazimabad</p>
+                    <p><img src="icons/gmail.webp" style="width:16px;"> pleasanttours.com</p>
+                    <p><img src="icons/clock.webp" style="width:16px;"> Mon-Sat: 11am - 11pm <br> Sunday: OFF</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="mb-0">© 2025 Pleasant Tours. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const popup = document.getElementById("popup");
+        const tourSelect = document.getElementById("tourSelect");
+        const closeBtn = document.getElementById("closePopup");
+        const bookingForm = document.getElementById("bookingForm");
+        const successMsg = document.getElementById("successMsg");
+
+        document.querySelectorAll('.btn[data-tour]').forEach(button => {
+            button.addEventListener('click', () => {
+                popup.style.display = 'flex';
+                bookingForm.reset();
+                successMsg.style.display = 'none';
+                tourSelect.innerHTML = `<option selected>${button.dataset.tour}</option>`;
+            });
+        });
+
+        closeBtn.addEventListener('click', () => popup.style.display = 'none');
+
+        bookingForm.addEventListener('submit', e => {
+            e.preventDefault();
+            successMsg.style.display = 'block';
+            setTimeout(() => popup.style.display = 'none', 2000);
+        });
+
+        // MOBILE DROPDOWN TOGGLE
+        document.addEventListener("DOMContentLoaded", function () {
+            const dropdowns = document.querySelectorAll(".nav-item.dropdown");
+
+            dropdowns.forEach(drop => {
+                const link = drop.querySelector(".dropdown-toggle");
+                link.addEventListener("click", function (e) {
+                    if (window.innerWidth < 992) { // Only for mobile
+                        e.preventDefault();
+                        drop.querySelector(".dropdown-menu").classList.toggle("show");
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

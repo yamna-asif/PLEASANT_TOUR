@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tour Price List</title>
+  <link rel="icon" href="icons/favi.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: white;
+      color: rgb(15, 15, 54);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-section {
+      position: relative;
+      height: 60vh;
+      min-height: 350px;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55);
+      display: block;
+    }
+
+    /*-------------NAVBAR-------------*/
+    .custom-nav {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      padding: 10px 0;
+      background: transparent !important;
+    }
+
+    .nav-logo {
+      width: 100px;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin-left: 30px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: rgb(223, 221, 221) !important;
+    }
+
+    .nav-item.dropdown .dropdown-toggle::after {
+      display: none !important;
+    }
+
+    .dropdown-menu .dropdown-item:hover {
+      color: rgb(16, 56, 141) !important;
+    }
+
+    @media (max-width: 991px) {
+      .custom-nav {
+        background: rgba(0, 0, 0, 0.9) !important;
+      }
+
+      .nav-link {
+        margin-left: 0;
+        font-size: 18px;
+        padding: 10px 0;
+      }
+    }
+
+
+    @media (min-width: 992px) {
+      .custom-nav .dropdown:hover>.dropdown-menu {
+        display: block;
+        margin-top: 0;
+      }
+    }
+
+
+    .custom-nav,
+    .navbar,
+    .navbar-collapse {
+      overflow: visible !important;
+    }
+
+    @media (max-width: 768px) {
+
+      .hero-content {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        padding: 0 15px;
+      }
+    }
+
+
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 90px 20px;
+      background-position: center;
+      color: rgb(20, 26, 51);
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    .header p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      color: black;
+    }
+
+    /* Section */
+    .price-section {
+      padding: 70px 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      font-weight: 600;
+      color: rgb(20, 37, 85);
+    }
+
+    /* Table */
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 60px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 16px 18px;
+      text-align: left;
+    }
+
+    .price-table thead {
+      background-color: rgb(13, 23, 68);
+      color: whitesmoke;
+    }
+
+    .price-table tr:nth-child(even) {
+      background-color: white;
+    }
+
+    .price {
+      font-weight: 600;
+      color: black;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: grey;
+      margin-top: -40px;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .price-section {
+        padding: 40px 20px;
+      }
+
+      .price-table thead {
+        display: none;
+      }
+
+      .price-table,
+      .price-table tbody,
+      .price-table tr,
+      .price-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .price-table tr {
+        margin-bottom: 20px;
+        border-bottom: 2px solid whitesmoke;
+      }
+
+      .price-table td {
+        padding: 12px 15px;
+        text-align: right;
+        position: relative;
+      }
+
+      .price-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        font-weight: 600;
+        color: rgb(14, 14, 49);
+      }
+    }
+
+    /* ---------------Footer-------------- */
+    .footer-links a {
+      color: rgb(92, 91, 91) !important;
+      text-decoration: none !important;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: black !important;
+    }
+
+    .social-icon {
+      width: 35px;
+      height: 35px;
+      transition: transform 0.3s;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 767px) {
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+
+      .social-icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      footer p,
+      footer h5 {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero-section">
+
+    <!------------------Navbar------------------->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-nav">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="Images/Logo-removebg-preview (1).png" class="nav-logo" alt="">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="toursDropdown" role="button">
+                Tours
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="toursDropdown">
+                <li><a class="dropdown-item" href="BeachTours.html">Beach Tours</a></li>
+                <li><a class="dropdown-item" href="Hill Station Tours.html">Hill Station Tours</a></li>
+                <li><a class="dropdown-item" href="Forts&Places.html">Forts & Places</a></li>
+                <li><a class="dropdown-item" href="International tour.html">International Tours</a></li>
+                <li><a class="dropdown-item" href="Adventure Packages.html">Adventure Packages</a></li>
+                <li><a class="dropdown-item" href="Wekend Gateway.html">Weekend Gateway</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#">Price List</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="AboutUs.html">About US</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="ContactUs.html">Contact Us</a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-----------------Banner Content---------------->
+    <img src="Images/pricelist.jpg" class="hero-img">
+  </section>
+
+  <header class="header">
+    <h1>Tour Price List</h1>
+    <p>Transparent & affordable packages for every traveler</p>
+  </header>
+
+  <div class="price-section">
+
+    <!------------Beach Tours------------->
+    <h2 class="section-title"> Beach Tours</h2>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Duration</th>
+          <th>Price (Per Person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Destination">Maldives</td>
+          <td data-label="Duration">5 Days / 4 Nights</td>
+          <td data-label="Price" class="price">$1,450</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Bali</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$980</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Phuket</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,050</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Hawaii</td>
+          <td data-label="Duration">6 Days / 5 Nights</td>
+          <td data-label="Price" class="price">$1,900</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Bora Bora</td>
+          <td data-label="Duration">5 Days / 4 Nights</td>
+          <td data-label="Price" class="price">$2,300</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-------------Hill Tours------------->
+    <h2 class="section-title"> Hill Tours</h2>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Duration</th>
+          <th>Price (Per Person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Destination">Muree</td>
+          <td data-label="Duration">5 Days / 4 Nights</td>
+          <td data-label="Price" class="price">$1,600</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Hunza Valley</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,200</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Swat Valley</td>
+          <td data-label="Duration">3 Days / 2 Nights</td>
+          <td data-label="Price" class="price">$950</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Naran Kaghan</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,350</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Skardu</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,650</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Fairy Meadows</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,150</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Chitral</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,450</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Kalam valley</td>
+          <td data-label="Duration">4 Days / 3 Nights</td>
+          <td data-label="Price" class="price">$1,250</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!---------------Weekend Getaways------------->
+    <h2 class="section-title"> Weekend Getaways</h2>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Duration</th>
+          <th>Price (Per Person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Destination">Paris, France</td>
+          <td data-label="Duration">3 Days / 2 Nights</td>
+          <td data-label="Price" class="price">$850</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Rome, Italy</td>
+          <td data-label="Duration">3 Days / 2 Nights</td>
+          <td data-label="Price" class="price">$820</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Dubai, Uae</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$650</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Santorini, Greece</td>
+          <td data-label="Duration">3 Days / 2 Nights</td>
+          <td data-label="Price" class="price">$980</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Bangkok, Thailand</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$600</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Istanbul, Turkey</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$600</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Maldives, Hawaii</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$600</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-------------International Tours----------->
+    <h2 class="section-title"> International Tours</h2>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Duration</th>
+          <th>Price (Per Person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Destination">Europe Highliths tour </td>
+          <td data-label="Duration">5 Days / 4 Nights</td>
+          <td data-label="Price" class="price">$1,400</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">Middle East Marvels</td>
+          <td data-label="Duration">5 Days / 4 Nights</td>
+          <td data-label="Price" class="price">$1,750</td>
+        </tr>
+        <tr>
+          <td data-label="Destination">South Pacific Escape</td>
+          <td data-label="Duration">6 Days / 5 Nights</td>
+          <td data-label="Price" class="price">$1,900</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Grand world Heritage Tour</td>
+          <td data-label="Duration">6 Days / 5 Nights</td>
+          <td data-label="Price" class="price">$1,900</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Scandinavian Wonders</td>
+          <td data-label="Duration">6 Days / 5 Nights</td>
+          <td data-label="Price" class="price">$1,900</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Brazil & Argentina Adventure</td>
+          <td data-label="Duration">6 Days / 5 Nights</td>
+          <td data-label="Price" class="price">$1,900</td>
+        </tr>
+
+        <tr>
+          <td data-label="Destination">Turkey & Cappadocia Tour</td>
+          <td data-label="Duration">6 Days / 5 Nights</td>
+          <td data-label="Price" class="price">$1,900</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-------------Adventure Packages------------>
+    <h2 class="section-title"> Adventure Packages</h2>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Adventure</th>
+          <th>Duration</th>
+          <th>Price (Per Person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Adventure">Mount Everest Base Camp</td>
+          <td data-label="Duration">10 Days</td>
+          <td data-label="Price" class="price">$2,800</td>
+        </tr>
+        <tr>
+          <td data-label="Adventure">Amazon Rainforest</td>
+          <td data-label="Duration">7 Days</td>
+          <td data-label="Price" class="price">$2,100</td>
+        </tr>
+        <tr>
+          <td data-label="Adventure">Inca Trail Adventure-Peru</td>
+          <td data-label="Duration">4 Days</td>
+          <td data-label="Price" class="price">$1,850</td>
+        </tr>
+
+        <tr>
+          <td data-label="Adventure">Amazon RainForest</td>
+          <td data-label="Duration">4 Days</td>
+          <td data-label="Price" class="price">$1,750</td>
+        </tr>
+      </tbody>
+
+      <tr>
+        <td data-label="Adventure">Northern Lights Tour-Iceland</td>
+        <td data-label="Duration">4 Days</td>
+        <td data-label="Price" class="price">$1,450</td>
+      </tr>
+
+      <tr>
+        <td data-label="Adventure">Queenstown Adventure-New zealand</td>
+        <td data-label="Duration">4 Days</td>
+        <td data-label="Price" class="price">$1,350</td>
+      </tr>
+    </table>
+
+    <!----------------Forts&Places--------------->
+    <h2 class="section-title"> Forts & Historical Places</h2>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Place</th>
+          <th>Duration</th>
+          <th>Price (Per Person)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Place">Alhambra Spain</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$650</td>
+        </tr>
+        <tr>
+          <td data-label="Place">Great Wall of China</td>
+          <td data-label="Duration">3 Days / 2 Nights</td>
+          <td data-label="Price" class="price">$900</td>
+        </tr>
+        <tr>
+          <td data-label="Place">Buckingham Palace</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$600</td>
+        </tr>
+
+        <tr>
+          <td data-label="Place">Himeji Castle-Japan</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$1100</td>
+        </tr>
+
+        <tr>
+          <td data-label="Place">Cairo Citadel-Egypt</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$700</td>
+        </tr>
+
+        <tr>
+          <td data-label="Place">Statue Of Liberty-Usa</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$100</td>
+        </tr>
+
+        <tr>
+          <td data-label="Place">Nigara Falls Canada/Usa</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$800</td>
+        </tr>
+
+        <tr>
+          <td data-label="Place">Burj Khalifa-UAE</td>
+          <td data-label="Duration">2 Days / 1 Night</td>
+          <td data-label="Price" class="price">$900</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">* Prices may vary based on season, hotel selection, and availability.</p>
+
+  </div>
+
+  <!-- ------------------Footer---------------- -->
+  <footer class="mt-5 pt-5 pb-4" style="background:rgb(250, 249, 249) ;">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="row">
+
+        <!-- ABOUT -->
+        <div class="col-12 col-md-4 mb-4">
+          <h5 class="fw-bold">About us</h5>
+          <p class="mt-3">
+            Pleasant Tours is World's leading travel company, trusted by thousands of travelers and known
+            for
+            delivering exceptional tour experiences. From family vacations to corporate retreats and
+            customized
+            holiday plans, we make every journey truly pleasant.
+          </p>
+
+          <div class="d-flex gap-3 mt-5">
+            <a href="#"><img src="icons/facebook.webp" class="social-icon" alt="Facebook"></a>
+            <a href="#"><img src="icons/instagram.webp" class="social-icon" alt="Instagram"></a>
+            <a href="#"><img src="icons/twitter.webp" class="social-icon" alt="Twitter"></a>
+          </div>
+        </div>
+
+        <!-------------LINKS------------>
+        <div class="col-12 col-md-4 mb-4">
+          <h5 class="fw-bold">Company</h5>
+          <ul class="list-unstyled mt-3 footer-links">
+            <li><a href="AboutUs.html">› About us</a></li>
+            <li><a href="#">› All Tours</a></li>
+            <li><a href="#">› PriceList</a></li>
+            <li><a href="index.html">› Home</a></li>
+            <li><a href="FAQs.html">› FAQs</a></li>
+            <li><a href="ContactUs.html">› Contact</a></li>
+          </ul>
+        </div>
+
+        <!------------CONTACT------------->
+        <div class="col-12 col-md-4 mb-4">
+          <h5 class="fw-bold">Contact</h5>
+
+          <p class="mt-3"><img src="icons/call.webp" style="width:16px;"> +92 (322)-1234567</p>
+          <p><img src="icons/call.webp" style="width:16px;"> +92 (347)-2327943</p>
+          <p><img src="icons/location.webp" style="width:16px;">Block G North Nazimabad</p>
+          <p><img src="icons/gmail.webp" style="width:16px;"> pleasanttours.com</p>
+          <p><img src="icons/clock.webp" style="width:16px;"> Mon-Sat: 11am - 11pm <br> Sunday: OFF</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <p class="mb-0">© 2025 Pleasant Tours. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <!-- JQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+
+    // MOBILE DROPDOWN TOGGLE
+    document.addEventListener("DOMContentLoaded", function () {
+      const dropdowns = document.querySelectorAll(".nav-item.dropdown");
+
+      dropdowns.forEach(drop => {
+        const link = drop.querySelector(".dropdown-toggle");
+        link.addEventListener("click", function (e) {
+          if (window.innerWidth < 992) { // Only for mobile
+            e.preventDefault();
+            drop.querySelector(".dropdown-menu").classList.toggle("show");
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>
